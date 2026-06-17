@@ -1,0 +1,67 @@
+import { NavLink } from 'react-router-dom'
+import {
+    LayoutDashboard, TrendingUp, Users, Landmark, Wallet,
+    GraduationCap, BookOpen, UserCheck, ClipboardList,
+    ShoppingCart, Truck, Settings,
+} from 'lucide-react'
+
+const navGroups = [
+    {
+        label: 'Main', items: [
+            { label: 'Dashboard', icon: LayoutDashboard, path: '/dashboard' },
+        ]
+    },
+    {
+        label: 'Inflow Management', items: [
+            { label: 'Inflow', icon: TrendingUp, path: '/inflow' },
+            { label: 'Investor', icon: Users, path: '/inflow/investor' },
+            { label: 'Lender', icon: Landmark, path: '/inflow/lender' },
+            { label: 'Owner Income', icon: Wallet, path: '/inflow/owner-income' },
+        ]
+    },
+    {
+        label: 'Education', items: [
+            { label: 'Students', icon: GraduationCap, path: '/education/students' },
+            { label: 'Courses', icon: BookOpen, path: '/education/courses' },
+            { label: 'Instructors', icon: UserCheck, path: '/education/instructors' },
+            { label: 'Enrollments', icon: ClipboardList, path: '/education/enrollments' },
+        ]
+    },
+    {
+        label: 'Sales', items: [
+            { label: 'Orders', icon: ShoppingCart, path: '/sales/orders' },
+            { label: 'Shipments', icon: Truck, path: '/sales/shipments' },
+        ]
+    },
+    {
+        label: 'Settings', items: [
+            { label: 'Settings', icon: Settings, path: '/settings' },
+        ]
+    },
+]
+export default function Sidebar() {
+    return (
+        <aside className="w-64 bg-primary text-white h-screen overflow-y-auto p-4">
+            <div className="text-lg font-medium mb-6 px-2">PREE FIN</div>
+
+            {navGroups.map(group => (
+                <div key={group.label} className="mb-5">
+                    <p className="text-xs uppercase text-white/50 px-2 mb-2">{group.label}</p>
+                    {group.items.map(item => (
+                        <NavLink
+                            key={item.path}
+                            to={item.path}
+                            className={({ isActive }) =>
+                                `flex items-center gap-3 px-3 py-2 rounded text-sm mb-1
+                ${isActive ? 'bg-accent text-primary font-medium' : 'text-white/80 hover:bg-white/10'}`
+                            }
+                        >
+                            <item.icon size={16} />
+                            {item.label}
+                        </NavLink>
+                    ))}
+                </div>
+            ))}
+        </aside>
+    )
+}
