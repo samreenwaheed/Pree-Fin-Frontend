@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  /* Figma Colors */
+  --color-primary: #2D1B69;
+  --color-accent: #F5A623;
+  --color-surface: #FFFFFF;
+  --color-bgapp: #F7F7FA;
+  --color-textmain: #1A1A2E;
+  --color-border: #E5E5EC;
+
+  /* Custom Border Radius */
+  --radius-default: 8px;
+
+  /* Font Family */
+  --font-sans: "Inter", "DM Sans", sans-serif;
+}
