@@ -1,4 +1,7 @@
 import { NavLink } from 'react-router-dom'
+import { Receipt, FileText, CreditCard } from 'lucide-react'
+
+
 import {
     LayoutDashboard, TrendingUp, Users, Landmark, Wallet,
     GraduationCap, BookOpen, UserCheck, ClipboardList,
@@ -9,6 +12,8 @@ const navGroups = [
     {
         label: 'Main', items: [
             { label: 'Dashboard', icon: LayoutDashboard, path: '/dashboard' },
+            { label: 'Expense Log', icon: FileText, path: '/outflow/expense-log' },
+            { label: 'Payment Log', icon: CreditCard, path: '/outflow/payment-log' },
         ]
     },
     {
@@ -17,6 +22,11 @@ const navGroups = [
             { label: 'Investor', icon: Users, path: '/inflow/investor' },
             { label: 'Lender', icon: Landmark, path: '/inflow/lender' },
             { label: 'Owner Income', icon: Wallet, path: '/inflow/owner-income' },
+        ]
+    },
+    {
+        label: 'Outflow Management', items: [
+            { label: 'Outflow', icon: Receipt, path: '/outflow' },
         ]
     },
 

@@ -5,6 +5,9 @@ import Login from '../pages/auth/Login'
 import Dashboard from '../pages/dashboard/Dashboard'
 import InflowList from '../pages/inflow/InflowList'
 import InflowLog from '../pages/inflow/InflowLog'
+import OutflowList from '../pages/outflow/OutflowList'
+import ExpenseLog from '../pages/outflow/ExpenseLog'
+import PaymentLog from '../pages/outflow/PaymentLog'
 
 export const router = createBrowserRouter([
     { path: '/login', element: <Login /> },
@@ -19,6 +22,9 @@ export const router = createBrowserRouter([
             { path: 'dashboard', element: <Dashboard /> },
             { path: 'inflow', element: <InflowList /> },
             { path: 'inflow/log', element: <InflowLog /> },
+            { path: 'outflow', element: <OutflowList /> },
+            { path: 'outflow/expense-log', element: <ExpenseLog /> },
+            { path: 'outflow/payment-log', element: <PaymentLog /> },
         ],
     },
 ])
