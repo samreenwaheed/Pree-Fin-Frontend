@@ -1,0 +1,24 @@
+import { createBrowserRouter } from 'react-router-dom'
+import ProtectedRoute from './ProtectedRoute'
+import DashboardLayout from '../components/layout/DashboardLayout'
+import Login from '../pages/auth/Login'
+import Dashboard from '../pages/dashboard/Dashboard'
+import InflowList from '../pages/inflow/InflowList'
+import InflowLog from '../pages/inflow/InflowLog'
+
+export const router = createBrowserRouter([
+    { path: '/login', element: <Login /> },
+    {
+        path: '/',
+        element: (
+            <ProtectedRoute>
+                <DashboardLayout />
+            </ProtectedRoute>
+        ),
+        children: [
+            { path: 'dashboard', element: <Dashboard /> },
+            { path: 'inflow', element: <InflowList /> },
+            { path: 'inflow/log', element: <InflowLog /> },
+        ],
+    },
+])

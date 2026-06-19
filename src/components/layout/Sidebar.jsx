@@ -19,6 +19,7 @@ const navGroups = [
             { label: 'Owner Income', icon: Wallet, path: '/inflow/owner-income' },
         ]
     },
+
     {
         label: 'Education', items: [
             { label: 'Students', icon: GraduationCap, path: '/education/students' },
@@ -27,6 +28,7 @@ const navGroups = [
             { label: 'Enrollments', icon: ClipboardList, path: '/education/enrollments' },
         ]
     },
+
     {
         label: 'Sales', items: [
             { label: 'Orders', icon: ShoppingCart, path: '/sales/orders' },
