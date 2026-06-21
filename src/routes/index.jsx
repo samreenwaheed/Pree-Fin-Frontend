@@ -9,6 +9,9 @@ import OutflowList from '../pages/outflow/OutflowList'
 import ExpenseLog from '../pages/outflow/ExpenseLog'
 import PaymentLog from '../pages/outflow/PaymentLog'
 import VendorList from '../pages/vendor/VendorList'
+import StudentList from '../pages/education/StudentList'
+import CourseList from '../pages/education/CourseList'
+import InstructorList from '../pages/education/InstructorList'
 
 export const router = createBrowserRouter([
     { path: '/login', element: <Login /> },
@@ -27,6 +30,9 @@ export const router = createBrowserRouter([
             { path: 'outflow/expense-log', element: <ExpenseLog /> },
             { path: 'outflow/payment-log', element: <PaymentLog /> },
             { path: 'vendors', element: <VendorList /> },
+            { path: 'education/students', element: <StudentList /> },
+            { path: 'education/courses', element: <CourseList /> },
+            { path: 'education/instructors', element: <InstructorList /> },
         ],
     },
 ])
