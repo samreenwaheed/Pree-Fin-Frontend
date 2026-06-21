@@ -7,6 +7,11 @@ export const dashboardMock = {
     revenue:      4200000,
     expenses:     2100000,
     profit:       2100000,
+    totalReceivable: 350000,
+    totalPayable:    520000,
+    investorPayable: 200000,
+    lenderPayable:   180000,
+    vendorPayable:   140000,
   },
   monthly: [
     { month: 'Jan', inflow: 800000, outflow: 400000 },

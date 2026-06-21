@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom'
 import { Receipt, FileText, CreditCard } from 'lucide-react'
+import { Store } from 'lucide-react'
 
 
 import {
@@ -27,6 +28,9 @@ const navGroups = [
     {
         label: 'Outflow Management', items: [
             { label: 'Outflow', icon: Receipt, path: '/outflow' },
+            { label: 'Expense Log', icon: FileText, path: '/outflow/expense-log' },
+            { label: 'Payment Log', icon: CreditCard, path: '/outflow/payment-log' },
+            { label: 'Vendor', icon: Store, path: '/vendors' },
         ]
     },
 
