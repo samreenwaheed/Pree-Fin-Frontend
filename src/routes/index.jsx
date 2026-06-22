@@ -22,7 +22,8 @@ import PersonalExpenseList from '../pages/personal/PersonalExpenseList'
 import ExpenseTypeList from '../pages/settings/ExpenseTypeList'
 import PaymentMethodList from '../pages/settings/PaymentMethodList'
 import SettlementTypeList from '../pages/settings/SettlementTypeList'
-
+import InvestorList from '../pages/inflow/InvestorList'
+import LenderPage from '../pages/dashboard/LenderPage';
 export const router = createBrowserRouter([
     { path: '/login', element: <Login /> },
     {
@@ -53,6 +54,10 @@ export const router = createBrowserRouter([
             { path: 'settings/expense-types', element: <ExpenseTypeList /> },
             { path: 'settings/payment-methods', element: <PaymentMethodList /> },
             { path: 'settings/settlement-types', element: <SettlementTypeList /> },
+            { path: 'inflow/investor', element: <InvestorList /> },
+            {
+                path: 'lender', element: <LenderPage />
+            }
         ],
     },
 ])

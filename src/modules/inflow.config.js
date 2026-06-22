@@ -44,3 +44,22 @@ export const inflowFormFields = [
   { name: 'incomeSource', label: 'Income Source', type: 'text',
     visibleWhen: { field: 'inflowType', equals: 'Owner Income' } },
 ]
+export const getInflowKpis = (data) => {
+  const total = data.reduce((sum, r) => sum + Number(r.amount || 0), 0)
+  const business = data.reduce((sum, r) => sum + Number(r.businessAmount || 0), 0)
+  const ownerKept = data.reduce((sum, r) => sum + Number(r.ownerKeptAmount || 0), 0)
+
+  return [
+    { label: 'Total Inflow', value: total },
+    { label: 'Business Amount', value: business },
+    { label: 'Owner Kept Amount', value: ownerKept },
+  ]
+}
+
+export const getInflowTypeChartData = (data) => {
+  const counts = {}
+  data.forEach((r) => {
+    counts[r.inflowType] = (counts[r.inflowType] || 0) + Number(r.amount || 0)
+  })
+  return Object.entries(counts).map(([name, value]) => ({ name, value }))
+}
