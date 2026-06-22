@@ -17,6 +17,11 @@ import OrderList from '../pages/sales/OrderList'
 import CustomerList from '../pages/sales/CustomerList'
 import EmployeeList from '../pages/hr/EmployeeList'
 import ShipmentList from '../pages/sales/ShipmentList'
+import FamilyExpenseList from '../pages/personal/FamilyExpenseList'
+import PersonalExpenseList from '../pages/personal/PersonalExpenseList'
+import ExpenseTypeList from '../pages/settings/ExpenseTypeList'
+import PaymentMethodList from '../pages/settings/PaymentMethodList'
+import SettlementTypeList from '../pages/settings/SettlementTypeList'
 
 export const router = createBrowserRouter([
     { path: '/login', element: <Login /> },
@@ -43,6 +48,11 @@ export const router = createBrowserRouter([
             { path: 'sales/customers', element: <CustomerList /> },
             { path: 'hr/employees', element: <EmployeeList /> },
             { path: 'sales/shipments', element: <ShipmentList /> },
+            { path: 'personal/family-expense', element: <FamilyExpenseList /> },
+            { path: 'personal/personal-expense', element: <PersonalExpenseList /> },
+            { path: 'settings/expense-types', element: <ExpenseTypeList /> },
+            { path: 'settings/payment-methods', element: <PaymentMethodList /> },
+            { path: 'settings/settlement-types', element: <SettlementTypeList /> },
         ],
     },
 ])

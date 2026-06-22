@@ -2,10 +2,11 @@ import { NavLink } from 'react-router-dom'
 import { Receipt, FileText, CreditCard } from 'lucide-react'
 import { Store } from 'lucide-react'
 import {
-    LayoutDashboard, TrendingUp, Users, Landmark, Wallet,
+    LayoutDashboard, TrendingUp, Users, Landmark, Wallet, Home,
     GraduationCap, BookOpen, UserCheck, ClipboardList,
-    ShoppingCart, IdBadge2, Truck, Settings,
+    ShoppingCart, User2, Truck, Settings,
 } from 'lucide-react'
+
 
 const navGroups = [
     {
@@ -42,7 +43,7 @@ const navGroups = [
     },
     {
         label: 'HR', items: [
-            { label: 'Employees', icon: IdBadge2, path: '/hr/employees' },
+            { label: 'Employees', icon: User2, path: '/hr/employees' },
         ]
     },
     {
@@ -54,7 +55,14 @@ const navGroups = [
     },
     {
         label: 'Settings', items: [
-            { label: 'Settings', icon: Settings, path: '/settings' },
+            { label: 'Expense Types', icon: Settings, path: '/settings/expense-types' },
+            { label: 'Payment Methods', icon: Wallet, path: '/settings/payment-methods' },
+            { label: 'Settlement Types', icon: Settings, path: '/settings/settlement-types' },
+        ]
+    }, {
+        label: 'Personal Expenses', items: [
+            { label: 'Family Expense', icon: Home, path: '/personal/family-expense' },
+            { label: 'Personal Expense', icon: Home, path: '/personal/personal-expense' },
         ]
     },
 ]
