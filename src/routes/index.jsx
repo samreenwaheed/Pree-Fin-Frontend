@@ -14,6 +14,9 @@ import CourseList from '../pages/education/CourseList'
 import InstructorList from '../pages/education/InstructorList'
 import EnrollmentList from '../pages/education/EnrollmentList'
 import OrderList from '../pages/sales/OrderList'
+import CustomerList from '../pages/sales/CustomerList'
+import EmployeeList from '../pages/hr/EmployeeList'
+import ShipmentList from '../pages/sales/ShipmentList'
 
 export const router = createBrowserRouter([
     { path: '/login', element: <Login /> },
@@ -37,6 +40,9 @@ export const router = createBrowserRouter([
             { path: 'education/instructors', element: <InstructorList /> },
             { path: 'education/enrollments', element: <EnrollmentList /> },
             { path: 'sales/orders', element: <OrderList /> },
+            { path: 'sales/customers', element: <CustomerList /> },
+            { path: 'hr/employees', element: <EmployeeList /> },
+            { path: 'sales/shipments', element: <ShipmentList /> },
         ],
     },
 ])

@@ -4,7 +4,7 @@ import { Store } from 'lucide-react'
 import {
     LayoutDashboard, TrendingUp, Users, Landmark, Wallet,
     GraduationCap, BookOpen, UserCheck, ClipboardList,
-    ShoppingCart, Truck, Settings,
+    ShoppingCart, IdBadge2, Truck, Settings,
 } from 'lucide-react'
 
 const navGroups = [
@@ -40,10 +40,15 @@ const navGroups = [
             { label: 'Enrollments', icon: ClipboardList, path: '/education/enrollments' },
         ]
     },
-
+    {
+        label: 'HR', items: [
+            { label: 'Employees', icon: IdBadge2, path: '/hr/employees' },
+        ]
+    },
     {
         label: 'Sales', items: [
             { label: 'Orders', icon: ShoppingCart, path: '/sales/orders' },
+            { label: 'Customers', icon: Users, path: '/sales/customers' },
             { label: 'Shipments', icon: Truck, path: '/sales/shipments' },
         ]
     },

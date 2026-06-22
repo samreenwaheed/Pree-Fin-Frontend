@@ -6,9 +6,12 @@ export const orderColumns = [
   { accessorKey: 'status', header: 'Status' },
 ]
 
-export const orderFormFields = [
+export const getOrderFormFields = (customers) => [
   { name: 'orderNumber', label: 'Order Number', type: 'text', required: true },
-  { name: 'customerName', label: 'Customer Name', type: 'text', required: true },
+
+  { name: 'customerName', label: 'Customer', type: 'select', required: true,
+    options: customers.map(c => ({ label: c.name, value: c.name })) },
+
   { name: 'amount', label: 'Order Amount', type: 'number', required: true },
   { name: 'orderDate', label: 'Order Date', type: 'date', required: true },
   { name: 'status', label: 'Status', type: 'select',
