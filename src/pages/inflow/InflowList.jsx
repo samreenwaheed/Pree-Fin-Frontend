@@ -9,17 +9,16 @@ import DonutChartWidget from '../../components/charts/DonutChartWidget'
 import { inflowFormFields, getInflowKpis, getInflowTypeChartData } from '../../modules/inflow.config'
 
 const mockInflows = [
-    { date: '2026-06-01', inflowType: 'Course Fee', amount: 50000, businessAmount: 30000, ownerKeptAmount: 20000, paymentMethod: 'Cash' },
-    { date: '2026-06-03', inflowType: 'Investor', amount: 200000, businessAmount: 150000, ownerKeptAmount: 50000, paymentMethod: 'Bank Transfer' },
-    { date: '2026-06-05', inflowType: 'Order Revenue', amount: 75000, businessAmount: 60000, ownerKeptAmount: 15000, paymentMethod: 'Card' },
-    { date: '2026-06-07', inflowType: 'Lender', amount: 100000, businessAmount: 80000, ownerKeptAmount: 20000, paymentMethod: 'Bank Transfer' },
-    { date: '2026-06-09', inflowType: 'Owner Income', amount: 45000, businessAmount: 0, ownerKeptAmount: 45000, paymentMethod: 'Cash' },
+    { inflowid: 'INF-001', date: '2026-06-01', inflowType: 'Course Fee', amount: 50000, businessAmount: 30000, ownerKeptAmount: 20000, paymentMethod: 'Cash' },
+    { inflowid: 'INF-002', date: '2026-06-03', inflowType: 'Investor', amount: 200000, businessAmount: 150000, ownerKeptAmount: 50000, paymentMethod: 'Bank Transfer' },
+
 
 ]
 
 const columns = [
+    { accessorKey: 'inflowid', header: 'Inflow-ID' },
     { accessorKey: 'date', header: 'Date' },
-    { accessorKey: 'inflowType', header: 'Type' },
+    { accessorKey: 'inflowType', header: 'Inflow-Type' },
     { accessorKey: 'amount', header: 'Amount (PKR)' },
     { accessorKey: 'paymentMethod', header: 'Payment Method' },
 ]

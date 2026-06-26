@@ -3,26 +3,32 @@ import toast from 'react-hot-toast'
 import Button from '../../components/ui/Button'
 import FormModal from '../../components/forms/FormModal'
 import DataTable from '../../components/tables/DataTable'
-import { enrollmentColumns, getEnrollmentFormFields } from '../../modules/enrollment.config'
+import KPICard from '../../components/charts/KPICard'
+import AreaChartFilled from '../../components/charts/AreaChartFilled'
+import BarChartFlat from '../../components/charts/BarChartFlat'
+import DonutChartWidget from '../../components/charts/DonutChartWidget'
+import {
+    enrollmentColumns, getEnrollmentFormFields, getEnrollmentKpis,
+    revenueFromEnrollment, enrollmentByCourseName, enrollmentStatusData,
+    enrollmentStatusFilterOptions,
+} from '../../modules/enrollment.config'
 
-const mockStudents = [
-    { name: 'Ali Khan' }, { name: 'Fatima Noor' },
-]
-const mockCourses = [
-    { name: 'Web Development' }, { name: 'Graphic Design' },
-]
-const mockInstructors = [
-    { name: 'Hassan Raza' }, { name: 'Ayesha Malik' },
-]
+// Yeh teen lists real modules se aane chahiye (Students, Courses, Instructors)
+// Abhi mock — Week 2 mein backend connect hone par yeh useQuery se aayenge
+const mockStudents = [{ studentId: 'STD-001' }, { studentId: 'STD-002' }]
+const mockCourses = [{ courseId: 'CRS-001' }, { courseId: 'CRS-002' }]
+const mockInstructors = [{ instructorId: 'INS-001' }, { instructorId: 'INS-002' }]
 
 const mockEnrollments = [
-    { studentName: 'Ali Khan', courseName: 'Web Development', instructorName: 'Hassan Raza', enrollDate: '2026-06-01', feeStatus: 'paid' },
+    { enrollmentId: 'ENR-001', studentId: 'STD-001', courseId: 'CRS-001', instructorId: 'INS-001', agreedFee: 25000, paidFee: 15000, remainingFee: 10000, enrollmentDate: '2026-06-01', status: 'active' },
 ]
 
 export default function EnrollmentList() {
     const [isOpen, setIsOpen] = useState(false)
     const [data, setData] = useState(mockEnrollments)
+    const [view, setView] = useState('dashboard')
 
+    const kpis = getEnrollmentKpis(data)
     const formFields = getEnrollmentFormFields(mockStudents, mockCourses, mockInstructors)
 
     const handleAdd = (formData) => {
@@ -34,11 +40,43 @@ export default function EnrollmentList() {
     return (
         <div className="space-y-4">
             <div className="flex justify-between items-center">
-                <h1 className="text-xl font-medium text-textmain">Enrollments</h1>
-                <Button onClick={() => setIsOpen(true)}>+ Add Enrollment</Button>
+                <h1 className="text-xl font-medium text-textmain">Enrollment Management</h1>
+                <Button variant="secondary" onClick={() => setView(view === 'dashboard' ? 'table' : 'dashboard')}>
+                    {view === 'dashboard' ? 'View Table' : 'View Dashboard'}
+                </Button>
             </div>
 
-            <DataTable columns={enrollmentColumns} data={data} />
+            {view === 'dashboard' ? (
+                <>
+                    <div className="flex justify-between items-center bg-surface border border-border rounded p-4 gap-4">
+                        <input placeholder="Search by Student Id" className="border border-border rounded px-3 py-2 text-sm flex-1" />
+                        <select className="border border-border rounded px-3 py-2 text-sm">
+                            {enrollmentStatusFilterOptions.map((opt) => (
+                                <option key={opt.value} value={opt.value}>{opt.label}</option>
+                            ))}
+                        </select>
+                        <Button onClick={() => setIsOpen(true)}>+ Add Enrollment</Button>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-4">
+                        {kpis.map((kpi) => <KPICard key={kpi.label} label={kpi.label} value={kpi.value} />)}
+                    </div>
+
+                    <AreaChartFilled data={revenueFromEnrollment} dataKey="revenue" title="Revenue from Enrollment" />
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <BarChartFlat data={enrollmentByCourseName} dataKey="value" title="Enrollment by Course Name" />
+                        <DonutChartWidget data={enrollmentStatusData} title="Student Status" />
+                    </div>
+                </>
+            ) : (
+                <>
+                    <div className="flex justify-end">
+                        <Button onClick={() => setIsOpen(true)}>+ Add Enrollment</Button>
+                    </div>
+                    <DataTable columns={enrollmentColumns} data={data} />
+                </>
+            )}
 
             <FormModal
                 isOpen={isOpen}

@@ -4,7 +4,7 @@ import { Store } from 'lucide-react'
 import {
     LayoutDashboard, TrendingUp, Users, Landmark, Wallet, Home,
     GraduationCap, BookOpen, UserCheck, ClipboardList,
-    ShoppingCart, User2, Truck, Settings,
+    ShoppingCart, User2, Truck, Settings, Tag,
 } from 'lucide-react'
 
 
@@ -12,8 +12,7 @@ const navGroups = [
     {
         label: 'Main', items: [
             { label: 'Dashboard', icon: LayoutDashboard, path: '/dashboard' },
-            { label: 'Expense Log', icon: FileText, path: '/outflow/expense-log' },
-            { label: 'Payment Log', icon: CreditCard, path: '/outflow/payment-log' },
+
         ]
     },
     {
@@ -47,22 +46,26 @@ const navGroups = [
         ]
     },
     {
-        label: 'Sales', items: [
+        label: 'Sales & Orders', items: [
             { label: 'Orders', icon: ShoppingCart, path: '/sales/orders' },
             { label: 'Customers', icon: Users, path: '/sales/customers' },
             { label: 'Shipments', icon: Truck, path: '/sales/shipments' },
         ]
     },
     {
-        label: 'Settings', items: [
-            { label: 'Expense Types', icon: Settings, path: '/settings/expense-types' },
-            { label: 'Payment Methods', icon: Wallet, path: '/settings/payment-methods' },
-            { label: 'Settlement Types', icon: Settings, path: '/settings/settlement-types' },
+        label: 'Expenses', items: [
+            { label: 'Family Expenses', icon: Home, path: '/personal/family-expenses' },
+            { label: 'Personal Expense', icon: Users, path: '/personal/personal-expense' },
+            { label: 'Business Expense', icon: Home, path: '/personal/business-expenses' },
         ]
-    }, {
-        label: 'Personal Expenses', items: [
-            { label: 'Family Expense', icon: Home, path: '/personal/family-expense' },
-            { label: 'Personal Expense', icon: Home, path: '/personal/personal-expense' },
+    },
+    {
+        label: 'Settings', items: [
+            { label: 'Payment Methods', icon: Wallet, path: '/settings/payment-methods' },
+            { label: 'Category Name', icon: Tag, path: '/settings/category-name' }, ,
+            { label: 'Settlement Types', icon: Settings, path: '/settings/settlement-types' },
+            { label: 'Types', icon: Settings, path: '/settings/types' },
+
         ]
     },
 ]

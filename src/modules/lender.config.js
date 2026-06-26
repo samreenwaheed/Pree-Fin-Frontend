@@ -1,58 +1,56 @@
-// src/modules/lender.config.js
+export const lenderColumns = [
+  { accessorKey: 'lenderId', header: 'Lender ID' },
+  { accessorKey: 'name', header: 'Lender Name' },
+  { accessorKey: 'loanAmount', header: 'Loan Amount' },
+  { accessorKey: 'businessAmount', header: 'Business Amount' },
+  { accessorKey: 'addedToBusiness', header: 'Added To Business' },
+]
 
-export const lenderConfig = {
-  moduleName: "Lender",
-  pageTitle: "LENDER MANAGEMENT",
-  
-  // KPI Metrics (Figma cards matching image_8d9560.png)
-  kpis: [
-    { id: "loan-amount", label: "LOAN AMOUNT", prefix: "PKR", value: "30,000" },
-    { id: "pending-amount", label: "PENDING AMOUNT", prefix: "PKR", value: "10,000" },
-    { id: "total-lender", label: "TOTAL LENDER", value: "20" }
-  ],
+export const lenderFormFields = [
+  { name: 'lenderId', label: 'Lender ID', type: 'text', required: true },
+  { name: 'name', label: 'Lender Name', type: 'text', required: true },
+  { name: 'loanAmount', label: 'Loan Amount', type: 'number', required: true },
+  { name: 'addedToBusiness', label: 'Added To Business', type: 'select',
+    options: [{ label: 'Yes', value: 'Yes' }, { label: 'No', value: 'No' }] },
+  { name: 'date', label: 'Date', type: 'date' },
+  { name: 'businessAmount', label: 'Business Amount', type: 'number' },
+  { name: 'ownerKeptAmount', label: 'Owner Kept Amount', type: 'number' },
+  { name: 'totalReturns', label: 'Total Returnes', type: 'number' },
+  { name: 'remainingAmount', label: 'Remaining Amount', type: 'number' },
+  { name: 'dueDate', label: 'Due Date', type: 'date' },
+  { name: 'responsibility', label: 'Responsibility', type: 'select',
+    options: [
+      { label: 'All Responsibilities', value: '' },
+      { label: 'Owner', value: 'owner' },
+      { label: 'Business', value: 'business' },
+    ]},
+  { name: 'status', label: 'Status', type: 'select',
+    options: [{ label: 'Active', value: 'active' }, { label: 'Inactive', value: 'inactive' }] },
+]
 
-  // Form Fields for Add/Edit Lender Modal
-  formFields: [
-    { name: "lenderId", label: "Lender ID", type: "text", required: true },
-    { name: "lenderName", label: "Lender Name", type: "text", required: true },
-    { name: "loanAmount", label: "Loan Amount", type: "number", required: true },
-    { name: "dueDate", label: "Due Date", type: "date", required: true },
-    { name: "responsibilityType", label: "Responsibility Type", type: "select", options: ["Owner", "Business"], required: true },
-    { name: "status", label: "Status", type: "select", options: ["Active", "Settled"], required: true }
-  ],
+export const getLenderKpis = (data) => {
+  const loanAmount = data.reduce((sum, r) => sum + Number(r.loanAmount || 0), 0)
+  const pendingAmount = data.reduce((sum, r) => sum + Number(r.remainingAmount || 0), 0)
+  return [
+    { label: 'Loan Amount', value: loanAmount },
+    { label: 'Pending Amount', value: pendingAmount },
+    { label: 'Total Lender', value: data.length },
+  ]
+}
 
-  // Table Columns for TanStack Table
-  tableColumns: [
-    { header: "Lender ID", accessorKey: "lenderId" },
-    { header: "Name", accessorKey: "lenderName" },
-    { header: "Loan Amount (PKR)", accessorKey: "loanAmount" },
-    { header: "Pending (PKR)", accessorKey: "pendingAmount" },
-    { header: "Due Date", accessorKey: "dueDate" },
-    { header: "Status", accessorKey: "status" }
-  ],
+export const loanBalanceOverTime = [
+  { month: 'Jan', balance: 30000 }, { month: 'Feb', balance: 27000 },
+  { month: 'Mar', balance: 24000 }, { month: 'Apr', balance: 20000 },
+  { month: 'May', balance: 16000 }, { month: 'Jun', balance: 12000 },
+  { month: 'Jul', balance: 8000 }, { month: 'Aug', balance: 5000 },
+  { month: 'Sep', balance: 3000 }, { month: 'Oct', balance: 3000 },
+  { month: 'Nov', balance: 3000 }, { month: 'Dec', balance: 4000 },
+]
 
-  // Mock data matching image_8d9560.png charts for now
-  chartData: {
-    lineChart: [
-      { name: "Jan", balance: 30000 },
-      { name: "Feb", balance: 28000 },
-      { name: "Mar", balance: 25000 },
-      { name: "Apr", balance: 23000 },
-      { name: "May", balance: 21000 },
-      { name: "Jun", balance: 18000 },
-      { name: "Jul", balance: 15000 },
-      { name: "Aug", balance: 13000 },
-      { name: "Sep", balance: 12500 },
-      { name: "Oct", balance: 12500 },
-      { name: "Nov", balance: 12000 },
-      { name: "Dec", balance: 14000 }
-    ],
-    pieChart: [
-      { name: "Lender", value: 40, color: "#A855F7" },
-      { name: "Investor", value: 30, color: "#2D1B69" },
-      { name: "Orders", value: 15, color: "#F5A623" },
-      { name: "Owner", value: 10, color: "#06B6D4" },
-      { name: "Courses", value: 5, color: "#1E3A8A" }
-    ]
-  }
-};
+export const loanBreakdownByType = [
+  { name: 'Owner', value: 10 },
+  { name: 'Orders', value: 15 },
+  { name: 'Investor', value: 30 },
+  { name: 'Lender', value: 40 },
+  { name: 'Courses', value: 5 },
+]

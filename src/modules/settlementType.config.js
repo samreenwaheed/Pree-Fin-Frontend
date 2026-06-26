@@ -1,13 +1,24 @@
 export const settlementTypeColumns = [
-  { accessorKey: 'name', header: 'Settlement Type' },
-  { accessorKey: 'status', header: 'Status' },
+  { accessorKey: 'settlementType', header: 'Settlement Type' },
+  { accessorKey: 'description', header: 'Description' },
+  { accessorKey: 'applicableTo', header: 'Applicable To' },
 ]
 
 export const settlementTypeFormFields = [
-  { name: 'name', label: 'Settlement Type Name', type: 'text', required: true },
-  { name: 'status', label: 'Status', type: 'select',
+  { name: 'settlementType', label: 'Settlement Type', type: 'select', required: true,
     options: [
-      { label: 'Active', value: 'active' },
-      { label: 'Inactive', value: 'inactive' },
+      { label: 'Select Type', value: '' },
+      { label: 'Credit', value: 'Credit' },
+      { label: 'Paid Now', value: 'Paid Now' },
+      { label: 'Partial Paid', value: 'Partial Paid' },
+      { label: 'Advance Paid', value: 'Advance Paid' },
+      { label: 'Adjusted', value: 'Adjusted' },
+    ]},
+  { name: 'description', label: 'Description', type: 'text', required: true },
+  { name: 'applicableTo', label: 'Applicable To', type: 'select',
+    options: [
+      { label: 'Expense only', value: 'Expense only' },
+      { label: 'Payment only', value: 'Payment only' },
+      { label: 'Both', value: 'Both' },
     ]},
 ]
