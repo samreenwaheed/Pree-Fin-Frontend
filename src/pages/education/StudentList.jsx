@@ -6,6 +6,8 @@ import DataTable from '../../components/tables/DataTable'
 import KPICard from '../../components/charts/KPICard'
 import DonutChartWidget from '../../components/charts/DonutChartWidget'
 import DualLineChartWidget from '../../components/charts/DualLineChartWidget'
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { getStudents, createStudent } from '../../services/student.service'
 import {
     studentColumns, studentFormFields, getStudentKpis,
     studentEnrollmentTrend, studentByCoursesData, studentStatusData,
@@ -19,17 +21,25 @@ const mockStudents = [
 
 export default function StudentList() {
     const [isOpen, setIsOpen] = useState(false)
-    const [data, setData] = useState(mockStudents)
+    const queryClient = useQueryClient()
+    const { data = [], isLoading } = useQuery({
+        queryKey: ['student'],
+        queryFn: getStudents,
+    })
+    if (isLoading) return <div className="p-4">Loading...</div>
     const [view, setView] = useState('dashboard')
 
     const kpis = getStudentKpis(data)
 
-    const handleAdd = (formData) => {
-        setData((prev) => [...prev, formData])
-        toast.success('Student added successfully')
-        setIsOpen(false)
-    }
-
+    const { mutate: handleAdd } = useMutation({
+        mutationFn: createStudent,
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['student'] })
+            toast.success('Added successfully')
+            setIsOpen(false)
+        },
+        onError: (err) => toast.error(err.response?.data?.message || 'Error'),
+    })
     return (
         <div className="space-y-4">
             <div className="flex justify-between items-center">

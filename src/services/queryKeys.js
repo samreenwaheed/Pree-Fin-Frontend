@@ -1,20 +1,49 @@
-// CACHE INVALIDATION MAP
-// Jab koi form submit ho, neeche di gayi queries ko invalidate (refresh) karna hai
+// QUERY KEYS — saari jagah ek consistent naam use karo
+export const QUERY_KEYS = {
+  // Inflow
+  inflows: ['inflows'],
+  inflowLogs: ['inflow-logs'],
 
-// Inflow submit ->
-//   invalidate: ['inflows'], ['inflow-logs'], ['dashboard']
+  // Investors / Lenders / Owner
+  investors: ['investors'],
+  lenders: ['lenders'],
+  ownerIncomes: ['owner-incomes'],
 
-// Outflow submit (Expense) ->
-//   invalidate: ['outflows'], ['expense-logs'], ['dashboard']
+  // Outflow
+  outflows: ['outflows'],
+  expenseLogs: ['expense-logs'],
+  paymentLogs: ['payment-logs'],
 
-// Outflow submit (Payment) ->
-//   invalidate: ['outflows'], ['payment-logs'], ['dashboard']
-//   + agar payeeType === 'Investor' -> invalidate ['investors'] bhi
-//   + agar payeeType === 'Lender' -> invalidate ['lenders'] bhi
-//   + agar payeeType === 'Vendor' -> invalidate ['vendors'] bhi
+  // Vendor
+  vendors: ['vendors'],
 
-// Vendor add/edit ->
-//   invalidate: ['vendors']
+  // Education
+  students: ['students'],
+  courses: ['courses'],
+  instructors: ['instructors'],
+  enrollments: ['enrollments'],
 
-// Investor/Lender repayment ->
-//   invalidate: ['investors' or 'lenders'], ['payment-logs'], ['dashboard']
+  // Sales / HR
+  orders: ['orders'],
+  customers: ['customers'],
+  employees: ['employees'],
+  shipments: ['shipments'],
+
+  // Personal
+  familyExpenses: ['family-expenses'],
+  personalExpenses: ['personal-expenses'],
+  businessExpenses: ['business-expenses'],
+
+  // Dashboard
+  dashboard: ['dashboard'],
+}
+
+// INVALIDATION RULES — queryKeys.js file ke mutabiq
+export const INVALIDATION_RULES = {
+  inflow: ['inflows', 'inflow-logs', 'dashboard'],
+  outflowExpense: ['outflows', 'expense-logs', 'dashboard'],
+  outflowPayment: ['outflows', 'payment-logs', 'dashboard'],
+  vendor: ['vendors'],
+  investor: ['investors', 'payment-logs', 'dashboard'],
+  lender: ['lenders', 'payment-logs', 'dashboard'],
+}

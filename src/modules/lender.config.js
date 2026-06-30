@@ -1,31 +1,37 @@
 export const lenderColumns = [
   { accessorKey: 'lenderId', header: 'Lender ID' },
-  { accessorKey: 'name', header: 'Lender Name' },
+  { accessorKey: 'lenderName', header: 'Lender Name' },
   { accessorKey: 'loanAmount', header: 'Loan Amount' },
   { accessorKey: 'businessAmount', header: 'Business Amount' },
-  { accessorKey: 'addedToBusiness', header: 'Added To Business' },
+  { accessorKey: 'remainingAmount', header: 'Remaining Amount' },
+  { accessorKey: 'status', header: 'Status' },
 ]
 
 export const lenderFormFields = [
   { name: 'lenderId', label: 'Lender ID', type: 'text', required: true },
-  { name: 'name', label: 'Lender Name', type: 'text', required: true },
+  { name: 'lenderName', label: 'Lender Name', type: 'text', required: true },
+  { name: 'date', label: 'Date', type: 'date', required: true },
   { name: 'loanAmount', label: 'Loan Amount', type: 'number', required: true },
   { name: 'addedToBusiness', label: 'Added To Business', type: 'select',
-    options: [{ label: 'Yes', value: 'Yes' }, { label: 'No', value: 'No' }] },
-  { name: 'date', label: 'Date', type: 'date' },
+    options: [
+      { label: 'Yes', value: 'Yes' },
+      { label: 'No', value: 'No' },
+    ]},
   { name: 'businessAmount', label: 'Business Amount', type: 'number' },
   { name: 'ownerKeptAmount', label: 'Owner Kept Amount', type: 'number' },
-  { name: 'totalReturns', label: 'Total Returnes', type: 'number' },
   { name: 'remainingAmount', label: 'Remaining Amount', type: 'number' },
   { name: 'dueDate', label: 'Due Date', type: 'date' },
   { name: 'responsibility', label: 'Responsibility', type: 'select',
     options: [
-      { label: 'All Responsibilities', value: '' },
-      { label: 'Owner', value: 'owner' },
-      { label: 'Business', value: 'business' },
+      { label: 'Business', value: 'Business' },
+      { label: 'Owner Personal', value: 'Owner Personal' },
     ]},
   { name: 'status', label: 'Status', type: 'select',
-    options: [{ label: 'Active', value: 'active' }, { label: 'Inactive', value: 'inactive' }] },
+    options: [
+      { label: 'Active', value: 'Active' },
+      { label: 'Pending', value: 'Pending' },
+      { label: 'Closed', value: 'Closed' },
+    ]},
 ]
 
 export const getLenderKpis = (data) => {

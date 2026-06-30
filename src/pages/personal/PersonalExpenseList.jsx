@@ -4,6 +4,8 @@ import Button from '../../components/ui/Button'
 import FormModal from '../../components/forms/FormModal'
 import DataTable from '../../components/tables/DataTable'
 import DonutChartPersonal from '../../components/charts/DonutChartPersonal'
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { getPersonalExpenses, createPersonalExpense } from '../../services/personalExpense.service'
 import {
     personalExpenseColumns,
     personalExpenseFormFields,
@@ -37,16 +39,25 @@ const mockPersonalExpenses = [
 
 export default function PersonalExpenseList() {
     const [isOpen, setIsOpen] = useState(false)
-    const [data, setData] = useState(mockPersonalExpenses)
+    const queryClient = useQueryClient()
+    const { data = [], isLoading } = useQuery({
+        queryKey: ['personalExpense'],
+        queryFn: getPersonalExpenses,
+    })
+    if (isLoading) return <div className="p-4">Loading...</div>
     const [view, setView] = useState('dashboard')
 
     const kpis = getPersonalExpenseKpis(data)
 
-    const handleAdd = (formData) => {
-        setData((prev) => [...prev, formData])
-        toast.success('Personal Expense added successfully')
-        setIsOpen(false)
-    }
+    const { mutate: handleAdd } = useMutation({
+        mutationFn: createPersonalExpense,
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['personalExpense'] })
+            toast.success('Added successfully')
+            setIsOpen(false)
+        },
+        onError: (err) => toast.error(err.response?.data?.message || 'Error'),
+    })
 
     return (
         <div className="space-y-4">

@@ -1,10 +1,6 @@
+import { useQuery } from '@tanstack/react-query'
 import DataTable from '../../components/tables/DataTable'
-
-const mockLog = [
-    { date: '2026-06-01', inflowType: 'Course Fee', entity: 'Ali Khan', amount: 50000, paymentMethod: 'Cash', status: 'paid' },
-    { date: '2026-06-03', inflowType: 'Investor', entity: 'Sara Ahmed', amount: 200000, paymentMethod: 'Bank Transfer', status: 'paid' },
-    { date: '2026-06-05', inflowType: 'Order Revenue', entity: 'Zain Traders', amount: 75000, paymentMethod: 'Card', status: 'pending' },
-]
+import { getInflows } from '../../services/inflows.service'
 
 const columns = [
     { accessorKey: 'date', header: 'Date' },
@@ -16,10 +12,17 @@ const columns = [
 ]
 
 export default function InflowLog() {
+    const { data = [], isLoading } = useQuery({
+        queryKey: ['inflow-logs'],
+        queryFn: getInflows,
+    })
+
+    if (isLoading) return <div className="p-4 text-textmain/60">Loading...</div>
+
     return (
         <div className="space-y-4">
             <h1 className="text-xl font-medium text-textmain">Inflow Log</h1>
-            <DataTable columns={columns} data={mockLog} />
+            <DataTable columns={columns} data={data} />
         </div>
     )
 }

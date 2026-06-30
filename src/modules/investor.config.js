@@ -1,6 +1,6 @@
 export const investorColumns = [
   { accessorKey: 'investorId', header: 'Investor ID' },
-  { accessorKey: 'name', header: 'Investor Name' },
+  { accessorKey: 'investorName', header: 'Investor Name' },
   { accessorKey: 'investedAmount', header: 'Amount Invested' },
   { accessorKey: 'remainingPayable', header: 'Remaining Payable' },
   { accessorKey: 'status', header: 'Status' },
@@ -8,22 +8,23 @@ export const investorColumns = [
 
 export const investorFormFields = [
   { name: 'investorId', label: 'Investor ID', type: 'text', required: true },
-  { name: 'name', label: 'Investor Name', type: 'text', required: true },
+  { name: 'investorName', label: 'Investor Name', type: 'text', required: true },
+  { name: 'date', label: 'Date', type: 'date', required: true },
   { name: 'investedAmount', label: 'Amount Invested', type: 'number', required: true },
   { name: 'percentage', label: 'Investor %', type: 'number' },
   { name: 'returnDue', label: 'Return Due', type: 'number' },
   { name: 'status', label: 'Status', type: 'select',
     options: [
-      { label: 'Active', value: 'active' },
-      { label: 'Inactive', value: 'inactive' },
+      { label: 'Active', value: 'Active' },
+      { label: 'Closed', value: 'Closed' },
     ]},
+  { name: 'notes', label: 'Notes', type: 'text' },
 ]
 
 export const getInvestorKpis = (data) => {
   const totalInvestors = data.length
   const totalInvestment = data.reduce((sum, r) => sum + Number(r.investedAmount || 0), 0)
   const remainingPayables = data.reduce((sum, r) => sum + Number(r.remainingPayable || 0), 0)
-
   return [
     { label: 'Total Investor', value: totalInvestors },
     { label: 'Total Investment', value: totalInvestment },

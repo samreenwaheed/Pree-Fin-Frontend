@@ -5,6 +5,8 @@ import FormModal from '../../components/forms/FormModal'
 import DataTable from '../../components/tables/DataTable'
 import GroupedVerticalBarChart from '../../components/charts/GroupedVerticalBarChart'
 import DonutChartCompany from '../../components/charts/DonutChartCompany'
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { getCustomers, createCustomer } from '../../services/customer.service'
 import {
     customerColumns,
     customerFormFields,
@@ -30,17 +32,26 @@ const mockCustomers = [
 
 export default function CustomerList() {
     const [isOpen, setIsOpen] = useState(false)
-    const [data, setData] = useState(mockCustomers)
+    const queryClient = useQueryClient()
+    const { data = [], isLoading } = useQuery({
+        queryKey: ['customer'],
+        queryFn: getCustomers,
+    })
+    if (isLoading) return <div className="p-4">Loading...</div>
     const [view, setView] = useState('dashboard')
 
     const kpis = getCustomerKpis(data)
 
-    const handleAdd = (formData) => {
-        setData((prev) => [...prev, formData])
-        toast.success('Customer added successfully')
-        setIsOpen(false)
-    }
 
+    const { mutate: handleAdd } = useMutation({
+        mutationFn: createCustomer,
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['customer'] })
+            toast.success('Added successfully')
+            setIsOpen(false)
+        },
+        onError: (err) => toast.error(err.response?.data?.message || 'Error'),
+    })
     return (
         <div className="space-y-4">
             {/* Header */}

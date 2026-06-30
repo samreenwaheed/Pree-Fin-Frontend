@@ -7,6 +7,8 @@ import KPICard from '../../components/charts/KPICard'
 import AreaChartFilled from '../../components/charts/AreaChartFilled'
 import BarChartFlat from '../../components/charts/BarChartFlat'
 import DonutChartWidget from '../../components/charts/DonutChartWidget'
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { getEnrollments, createEnrollment } from '../../services/enrollment.service'
 import {
     enrollmentColumns, getEnrollmentFormFields, getEnrollmentKpis,
     revenueFromEnrollment, enrollmentByCourseName, enrollmentStatusData,
@@ -25,17 +27,26 @@ const mockEnrollments = [
 
 export default function EnrollmentList() {
     const [isOpen, setIsOpen] = useState(false)
-    const [data, setData] = useState(mockEnrollments)
+    const queryClient = useQueryClient()
+    const { data = [], isLoading } = useQuery({
+        queryKey: ['enrollment'],
+        queryFn: getEnrollments,
+    })
+    if (isLoading) return <div className="p-4">Loading...</div>
     const [view, setView] = useState('dashboard')
 
     const kpis = getEnrollmentKpis(data)
     const formFields = getEnrollmentFormFields(mockStudents, mockCourses, mockInstructors)
 
-    const handleAdd = (formData) => {
-        setData((prev) => [...prev, formData])
-        toast.success('Enrollment added successfully')
-        setIsOpen(false)
-    }
+    const { mutate: handleAdd } = useMutation({
+        mutationFn: createEnrollment,
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['enrollment'] })
+            toast.success('Added successfully')
+            setIsOpen(false)
+        },
+        onError: (err) => toast.error(err.response?.data?.message || 'Error'),
+    })
 
     return (
         <div className="space-y-4">

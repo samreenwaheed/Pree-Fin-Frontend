@@ -5,13 +5,11 @@ export const outflowColumns = [
   { accessorKey: 'type', header: 'Type' },
   { accessorKey: 'settlement', header: 'Settlement' },
   { accessorKey: 'paymentMethod', header: 'Payment Method' },
-  { accessorKey: 'status', header: 'Status' },
 ]
 
 export const outflowFormFields = [
   { name: 'date', label: 'Date', type: 'date', required: true },
   { name: 'amount', label: 'Amount', type: 'number', required: true },
-
   { name: 'category', label: 'Category', type: 'select', required: true,
     options: [
       { label: 'Shipping', value: 'Shipping' },
@@ -20,40 +18,30 @@ export const outflowFormFields = [
       { label: 'Vendor', value: 'Vendor' },
       { label: 'Employee', value: 'Employee' },
     ]},
-
   { name: 'type', label: 'Type', type: 'select', required: true,
     options: [
       { label: 'Payment', value: 'Payment' },
       { label: 'Expense', value: 'Expense' },
     ]},
-
   { name: 'settlement', label: 'Settlement', type: 'select',
     options: [
       { label: 'Credit', value: 'Credit' },
-      { label: 'Cash', value: 'Cash' },
-      { label: 'Partial', value: 'Partial' },
+      { label: 'Paid Now', value: 'Paid Now' },
     ]},
-
   { name: 'paymentMethod', label: 'Payment Method', type: 'select',
     options: [
       { label: 'Cash', value: 'Cash' },
-      { label: 'Bank Transfer', value: 'Bank Transfer' },
+      { label: 'Bank', value: 'Bank' },
       { label: 'Card', value: 'Card' },
+      { label: 'JazzCash', value: 'JazzCash' },
+      { label: 'Cheque', value: 'Cheque' },
     ]},
-
-  // Conditional — Category: Order
   { name: 'orderName', label: 'Order Name', type: 'text',
     visibleWhen: { field: 'category', equals: 'Order' } },
-
-  // Conditional — Category: Vendor
   { name: 'vendorName', label: 'Vendor Name', type: 'text',
     visibleWhen: { field: 'category', equals: 'Vendor' } },
-
-  // Conditional — Category: Employee
   { name: 'employeeName', label: 'Employee Name', type: 'text',
     visibleWhen: { field: 'category', equals: 'Employee' } },
-
-  // Conditional — Category: Business (Personal/Family expenses ka link)
   { name: 'personalExpenseType', label: 'Personal Expense Type', type: 'text',
     visibleWhen: { field: 'category', equals: 'Business' } },
   { name: 'businessExpenseType', label: 'Business Expense Type', type: 'text',
@@ -74,8 +62,7 @@ export const outflowCategoryFilterOptions = [
 export const outflowSettlementFilterOptions = [
   { label: 'Settlement Type', value: '' },
   { label: 'Credit', value: 'Credit' },
-  { label: 'Cash', value: 'Cash' },
-  { label: 'Partial', value: 'Partial' },
+  { label: 'Paid Now', value: 'Paid Now' },
 ]
 
 export const getOutflowKpis = (data) => {

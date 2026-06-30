@@ -59,7 +59,9 @@ export const getInflowKpis = (data) => {
 export const getInflowTypeChartData = (data) => {
   const counts = {}
   data.forEach((r) => {
-    counts[r.inflowType] = (counts[r.inflowType] || 0) + Number(r.amount || 0)
+    // inflowType ya sourceType — jo bhi available ho use karo
+    const type = (r.inflowType || r.sourceType || 'Unknown').trim()
+    counts[type] = (counts[type] || 0) + Number(r.amount || 0)
   })
   return Object.entries(counts).map(([name, value]) => ({ name, value }))
 }

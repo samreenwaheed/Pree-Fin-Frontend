@@ -7,34 +7,46 @@ import KPICard from '../../components/charts/KPICard'
 import DonutChartLabeled from '../../components/charts/DonutChartLabeled'
 import DonutChartCenterLabel from '../../components/charts/DonutChartCenterLabel'
 import QuadLineChartWidget from '../../components/charts/QuadLineChartWidget'
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { getOutflows, createOutflow } from '../../services/outflow.service'
 import {
     outflowColumns, outflowFormFields, getOutflowKpis,
     outflowByCategoryData, outflowByTypeData, outflowInputTrend,
     outflowCategoryFilterOptions, outflowSettlementFilterOptions,
 } from '../../modules/outflow.config'
 
-const mockOutflows = [
-    { date: '2026-06-02', amount: 30000, category: 'Business', type: 'Expense', settlement: 'Cash', paymentMethod: 'Cash', status: 'paid' },
-]
-
 export default function OutflowList() {
     const [isOpen, setIsOpen] = useState(false)
-    const [data, setData] = useState(mockOutflows)
     const [view, setView] = useState('dashboard')
+    const queryClient = useQueryClient()
+
+    const { data = [], isLoading } = useQuery({
+        queryKey: ['outflows'],
+        queryFn: getOutflows,
+    })
+
+    const { mutate: handleAdd } = useMutation({
+        mutationFn: createOutflow,
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['outflows'] })
+            toast.success('Outflow added successfully')
+            setIsOpen(false)
+        },
+        onError: (err) => toast.error(err.response?.data?.message || 'Error'),
+    })
+
+    if (isLoading) return <div className="p-4 text-textmain/60">Loading...</div>
 
     const kpis = getOutflowKpis(data)
-
-    const handleAdd = (formData) => {
-        setData((prev) => [...prev, formData])
-        toast.success('Outflow added successfully')
-        setIsOpen(false)
-    }
 
     return (
         <div className="space-y-4">
             <div className="flex justify-between items-center">
                 <h1 className="text-xl font-medium text-textmain">Outflow Log</h1>
-                <Button variant="secondary" onClick={() => setView(view === 'dashboard' ? 'table' : 'dashboard')}>
+                <Button
+                    variant="secondary"
+                    onClick={() => setView(view === 'dashboard' ? 'table' : 'dashboard')}
+                >
                     {view === 'dashboard' ? 'View Table' : 'View Dashboard'}
                 </Button>
             </div>
@@ -42,7 +54,10 @@ export default function OutflowList() {
             {view === 'dashboard' ? (
                 <>
                     <div className="flex justify-between items-center bg-surface border border-border rounded p-4 gap-4">
-                        <input placeholder="Search by Date" className="border border-border rounded px-3 py-2 text-sm flex-1" />
+                        <input
+                            placeholder="Search by Date"
+                            className="border border-border rounded px-3 py-2 text-sm flex-1"
+                        />
                         <select className="border border-border rounded px-3 py-2 text-sm">
                             {outflowCategoryFilterOptions.map((opt) => (
                                 <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -57,12 +72,18 @@ export default function OutflowList() {
                     </div>
 
                     <div className="grid grid-cols-3 gap-4">
-                        {kpis.map((kpi) => <KPICard key={kpi.label} label={kpi.label} value={kpi.value} />)}
+                        {kpis.map((kpi) => (
+                            <KPICard key={kpi.label} label={kpi.label} value={kpi.value} />
+                        ))}
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <DonutChartLabeled data={outflowByCategoryData} title="Outflow by Category" />
-                        <DonutChartCenterLabel data={outflowByTypeData} title="Outflow by Type" centerText="TYPE" />
+                        <DonutChartCenterLabel
+                            data={outflowByTypeData}
+                            title="Outflow by Type"
+                            centerText="TYPE"
+                        />
                     </div>
 
                     <QuadLineChartWidget data={outflowInputTrend} title="Outflow Input" />

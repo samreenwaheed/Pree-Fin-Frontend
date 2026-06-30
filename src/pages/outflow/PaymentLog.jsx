@@ -6,6 +6,8 @@ import DataTable from '../../components/tables/DataTable'
 import KPICardSub from '../../components/charts/KPICard'
 import DonutChartSideLegend from '../../components/charts/DonutChartSideLegend'
 import GroupedBarChartWidget from '../../components/charts/GroupedBarChartWidget'
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { getPayments, createPayment } from '../../services/paymentLog.service'
 import {
     paymentLogColumns,
     paymentLogFormFields,
@@ -22,15 +24,24 @@ const mockPayments = [
 
 export default function PaymentLog() {
     const [isOpen, setIsOpen] = useState(false)
-    const [data, setData] = useState(mockPayments)
+    const queryClient = useQueryClient()
+    const { data = [], isLoading } = useQuery({
+        queryKey: ['paymentLog'],
+        queryFn: getPayments,
+    })
+    if (isLoading) return <div className="p-4">Loading...</div>
     const [view, setView] = useState('dashboard')
     const kpis = getPaymentLogKpis(data)
 
-    const handleAdd = (formData) => {
-        setData((prev) => [...prev, formData])
-        toast.success('Payment added successfully')
-        setIsOpen(false)
-    }
+    const { mutate: handleAdd } = useMutation({
+        mutationFn: createPayment,
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['paymentLog'] })
+            toast.success('Added successfully')
+            setIsOpen(false)
+        },
+        onError: (err) => toast.error(err.response?.data?.message || 'Error'),
+    })
 
     return (
         <div className="space-y-4">

@@ -5,6 +5,8 @@ import FormModal from '../../components/forms/FormModal'
 import DataTable from '../../components/tables/DataTable'
 import HorizontalBarChartWidget from '../../components/charts/HorizontalBarChartWidget'
 import DonutChartGridLegend from '../../components/charts/DonutChartGridLegend'
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { getOrders, createOrder } from '../../services/order.service'
 import {
     orderColumns,
     getOrderFormFields,
@@ -27,18 +29,27 @@ const mockOrders = [
 
 export default function OrderList() {
     const [isOpen, setIsOpen] = useState(false)
-    const [data, setData] = useState(mockOrders)
+    const queryClient = useQueryClient()
+    const { data = [], isLoading } = useQuery({
+        queryKey: ['order'],
+        queryFn: getOrders,
+    })
+    if (isLoading) return <div className="p-4">Loading...</div>
     const [view, setView] = useState('dashboard')
 
     const kpis = getOrderKpis(data)
     const formFields = getOrderFormFields()
 
-    const handleAdd = (formData) => {
-        setData((prev) => [...prev, formData])
-        toast.success('Order added successfully')
-        setIsOpen(false)
-    }
 
+    const { mutate: handleAdd } = useMutation({
+        mutationFn: createOrder,
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['order'] })
+            toast.success('Added successfully')
+            setIsOpen(false)
+        },
+        onError: (err) => toast.error(err.response?.data?.message || 'Error'),
+    })
     return (
         <div className="space-y-4">
             {/* Header */}

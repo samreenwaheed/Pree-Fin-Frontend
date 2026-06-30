@@ -1,53 +1,67 @@
 import { useState } from 'react'
 import toast from 'react-hot-toast'
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import Button from '../../components/ui/Button'
 import FormModal from '../../components/forms/FormModal'
 import DataTable from '../../components/tables/DataTable'
 import KPICard from '../../components/charts/KPICard'
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts'
 import DonutChartWidget from '../../components/charts/DonutChartWidget'
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts'
 import { inflowFormFields, getInflowKpis, getInflowTypeChartData } from '../../modules/inflow.config'
-
-const mockInflows = [
-    { inflowid: 'INF-001', date: '2026-06-01', inflowType: 'Course Fee', amount: 50000, businessAmount: 30000, ownerKeptAmount: 20000, paymentMethod: 'Cash' },
-    { inflowid: 'INF-002', date: '2026-06-03', inflowType: 'Investor', amount: 200000, businessAmount: 150000, ownerKeptAmount: 50000, paymentMethod: 'Bank Transfer' },
-
-
-]
+import { getInflows, createInflow } from '../../services/inflows.service'
 
 const columns = [
-    { accessorKey: 'inflowid', header: 'Inflow-ID' },
     { accessorKey: 'date', header: 'Date' },
-    { accessorKey: 'inflowType', header: 'Inflow-Type' },
+    { accessorKey: 'inflowType', header: 'Type' },
     { accessorKey: 'amount', header: 'Amount (PKR)' },
     { accessorKey: 'paymentMethod', header: 'Payment Method' },
 ]
 
 export default function InflowList() {
     const [isOpen, setIsOpen] = useState(false)
-    const [data, setData] = useState(mockInflows)
     const [view, setView] = useState('dashboard')
+    const queryClient = useQueryClient()
+
+    const { data = [], isLoading } = useQuery({
+        queryKey: ['inflows'],
+        queryFn: getInflows,
+    })
+
+    const { mutate: handleAdd, isPending } = useMutation({
+        mutationFn: createInflow,
+        onSuccess: (responseData) => {
+            console.log('Saved successfully:', responseData)
+            queryClient.invalidateQueries({ queryKey: ['inflows'] })
+            toast.success('Inflow added successfully')
+            setIsOpen(false)
+        },
+        onError: (err) => {
+            console.error('Save error:', err)
+            toast.error(err.response?.data?.message || 'Error adding inflow')
+        },
+    })
+    if (isLoading) return <div className="p-4 text-textmain/60">Loading...</div>
 
     const kpis = getInflowKpis(data)
     const chartData = getInflowTypeChartData(data)
-
-    const barData = data.map((r) => ({ name: r.inflowType, amount: r.amount }))
-
-    const handleAdd = (formData) => {
-        setData((prev) => [...prev, formData])
-        toast.success('Inflow added successfully')
-        setIsOpen(false)
-    }
+    const barData = data.reduce((acc, r) => {
+        const type = (r.inflowType || r.sourceType || 'Unknown').trim()
+        const existing = acc.find((item) => item.name === type)
+        if (existing) {
+            existing.amount += Number(r.amount || 0)
+        } else {
+            acc.push({ name: type, amount: Number(r.amount || 0) })
+        }
+        return acc
+    }, [])
 
     return (
         <div className="space-y-4">
             <div className="flex justify-between items-center">
                 <h1 className="text-xl font-medium text-textmain">Inflow Log</h1>
-                <div className="flex gap-2">
-                    <Button variant="secondary" onClick={() => setView(view === 'dashboard' ? 'table' : 'dashboard')}>
-                        {view === 'dashboard' ? 'View Table' : 'View Dashboard'}
-                    </Button>
-                </div>
+                <Button variant="secondary" onClick={() => setView(view === 'dashboard' ? 'table' : 'dashboard')}>
+                    {view === 'dashboard' ? 'View Table' : 'View Dashboard'}
+                </Button>
             </div>
 
             {view === 'dashboard' ? (
